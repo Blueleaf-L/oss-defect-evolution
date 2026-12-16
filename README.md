@@ -2,7 +2,11 @@
 
 《开源软件基础》课程大作业（2026）。用 Python + git 命令行，对 Flask 和 requests 两个流行 Python 开源库的完整提交历史做定量分析：**修复类提交占比怎么变、一个缺陷被改了多久才修好、bug 爱扎堆在哪些文件、修复力量有多集中、发版后是否出现修复高峰**。
 
-- 完成人：李兢业（软件 240 班，学号 2024208154，独立完成）
+- 课程：开源软件基础
+- 指导教师：任志磊
+- 姓名：李兢业　班级：软件2408　学号：20242081549
+- 组员：李兢业（仅此一人）
+- 仓库：<https://github.com/Blueleaf-L/oss-defect-evolution>
 - 数据来源：<https://github.com/pallets/flask>、<https://github.com/psf/requests>（仅用于本地分析，未复制其源码进本仓库）
 
 ## 一、需求里要求的 qwerty 在哪里
