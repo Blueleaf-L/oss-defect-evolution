@@ -26,7 +26,7 @@ oss_assignment/
 │   ├── plotting.py         # matplotlib 生成 5 张图
 │   ├── config.py           # 路径与仓库配置
 │   └── pipeline.py         # 命令行入口 collect → blame → analyze
-├── tests/test_oss_miner.py # 19 个 unittest 用例（含临时玩具仓库夹具）
+├── tests/test_oss_miner.py # 20 个 unittest 用例（含临时玩具仓库夹具）
 ├── figures/                # fig1 ~ fig5 论文插图
 ├── data/                   # qwerty.db、指标 CSV、summary.json、覆盖率报告
 ├── requirements.txt
@@ -35,7 +35,7 @@ oss_assignment/
 
 ## 三、指标口径（大白话）
 
-1. **修复提交**：同时满足三条——提交说明首行含 `fix/bug/crash/regression/hotfix`、不含 `typo/docs/lint/typing/build/ci/test` 等噪声词、且改动里至少有一个源码根目录下的 `.py` 文件（Flask：`flask/` 与 `src/flask/`；requests：`requests/` 与 `src/requests/`）。只统计非合并提交（`--no-merges`）。
+1. **修复提交**：同时满足三条——提交说明首行含 `fix/bug/crash/regression/hotfix`、不含 `typo/docs/lint/typing/build/ci/test` 等噪声词、且改动里至少有一个源码根目录下的 `.py` 文件（Flask：`flask/` 与 `src/flask/`；requests：`requests/` 与 `src/requests/`）；`tests/`、`testsuite/` 目录与 `test_*.py` 属于测试文件，不算源码。只统计非合并提交（`--no-merges`）。
 2. **逐年修复占比**：某年修复提交数 ÷ 该年非合并提交总数。
 3. **发版后 30 天修复强度**：对每个版本标签 t，统计 `[t, t+30天)` 内的修复提交；倍数 =（窗口内日均修复数）÷（全期日均修复数）。标签较密时窗口会重叠，因此总命中数只作参考，主要看倍数。
 4. **缺陷潜伏时长**：对每条修复提交，用 `git diff -U0` 找出被删/改掉的旧代码行，用 `git blame --line-porcelain` 在父提交上回查这些行“上一次被改”的时间和提交 → 潜伏天数 = 修复提交时间 − 来源提交时间。每条修复提交先取其所改行的中位数，再对全部修复提交取中位数。这是对“缺陷何时引入”的**下界近似**（行被重构过时会归到重构提交）。
@@ -62,22 +62,22 @@ pyenv/Scripts/python -m coverage report -m
 ### 数据规模
 | 仓库 | 时间范围 | 非合并提交 | 修复提交 | 修复占比 |
 |---|---:|---:|---:|---:|
-| Flask | 2010-04-06 ~ 2026-10-30 | 3832 | 170 | 4.44% |
+| Flask | 2010-04-06 ~ 2026-10-30 | 3832 | 159 | 4.15% |
 | requests | 2011-02-13 ~ 2026-12-03 | 4885 | 291 | 5.96% |
 
 ### 主要指标
 | 指标 | Flask | requests |
 |---|---:|---:|
-| 发版后 30 天修复强度（均值 / 中位数，相对全期） | 1.99× / 1.16×（69 个标签） | 2.80× / 2.24×（162 个标签） |
-| 每条修复提交的中位潜伏时长（天） | 170.6（Q1 12.8，Q3 619.8） | 37.7（Q1 0.9，Q3 241.6） |
-| 进入潜伏统计的修复提交 / 缺陷行样本 | 152 条 / 751 行 | 258 条 / 1701 行 |
-| 修复作者数 / Top1 占比 / 总线因子 | 73 人 / 34.1%（Armin Ronacher） / 4 人 | 137 人 / 25.4%（Kenneth Reitz） / 11 人 |
-| 第一热点文件（被修复提交改动次数，占比） | `flask/app.py` 51 次（30.0%） | `requests/models.py` 113 次（38.8%） |
+| 发版后 30 天修复强度（均值 / 中位数，相对全期） | 2.13× / 1.25×（69 个标签） | 2.80× / 2.24×（162 个标签） |
+| 每条修复提交的中位潜伏时长（天） | 170.6（Q1 12.8，Q3 618.4） | 37.7（Q1 0.9，Q3 241.6） |
+| 进入潜伏统计的修复提交 / 缺陷行样本 | 144 条 / 615 行 | 258 条 / 1701 行 |
+| 修复作者数 / Top1 占比 / 总线因子 | 72 人 / 34.0%（Armin Ronacher） / 4 人 | 137 人 / 25.4%（Kenneth Reitz） / 11 人 |
+| 第一热点文件（被修复提交改动次数，占比） | `flask/app.py` 51 次（32.1%） | `requests/models.py` 113 次（38.8%） |
 
 ### 质量保障（真实运行数字）
-- 单元测试：19 个用例全部通过（`unittest`）。
+- 单元测试：20 个用例全部通过（`unittest`）。
 - 覆盖率（`coverage`）：总计 76%；核心模块 91%–100%（`classify`、`model`、`storage` 100%，`metrics` 98%，`plotting` 99%）；`pipeline.py` 命令行胶水层 0%，由端到端运行验证。
-- blame 回溯：Flask 400 次调用、requests 657 次调用，失败 0 次。
+- blame 回溯：Flask 289 次调用、requests 657 次调用，失败 0 次。
 
 ## 六、课程工具对应
 

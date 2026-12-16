@@ -2,7 +2,7 @@
   "repos": {
     "flask": {
       "total_non_merge_commits": 3832,
-      "fix_commits": 170,
+      "fix_commits": 159,
       "first_date": "2010-04-06",
       "last_date": "2026-10-30"
     },
@@ -16,8 +16,8 @@
   "release_window_30d": {
     "flask": {
       "windows": 69,
-      "mean_multiple": 1.9914233935750898,
-      "median_multiple": 1.1644763911583151,
+      "mean_multiple": 2.129194823319278,
+      "median_multiple": 1.2450376509239847,
       "days": 30,
       "total_fix_in_windows": 118,
       "windows_with_zero": 25
@@ -33,31 +33,27 @@
   },
   "author_concentration": {
     "flask": {
-      "fix_commits": 170,
-      "authors": 73,
-      "top1_share": 0.3411764705882353,
-      "top5_share": 0.5352941176470588,
+      "fix_commits": 159,
+      "authors": 72,
+      "top1_share": 0.33962264150943394,
+      "top5_share": 0.5220125786163522,
       "bus_factor": 4,
       "top_authors": [
         {
           "author": "Armin Ronacher",
-          "fix_commits": 58
+          "fix_commits": 54
         },
         {
           "author": "David Lord",
           "fix_commits": 11
         },
         {
-          "author": "Markus Unterwaditzer",
-          "fix_commits": 10
-        },
-        {
           "author": "pgjones",
           "fix_commits": 9
         },
         {
-          "author": "Thomas Waldmann",
-          "fix_commits": 3
+          "author": "Markus Unterwaditzer",
+          "fix_commits": 7
         },
         {
           "author": "lkk7",
@@ -69,6 +65,10 @@
         },
         {
           "author": "Daniel Pope",
+          "fix_commits": 2
+        },
+        {
+          "author": "ThiefMaster",
           "fix_commits": 2
         }
       ]
@@ -117,11 +117,11 @@
   },
   "latent": {
     "flask": {
-      "fix_commits": 152,
-      "line_samples": 751,
+      "fix_commits": 144,
+      "line_samples": 615,
       "median_days": 170.59449999999998,
       "q1": 12.76,
-      "q3": 619.803
+      "q3": 618.392
     },
     "requests": {
       "fix_commits": 258,
@@ -136,27 +136,27 @@
       {
         "file": "flask/app.py",
         "fix_commits": 51,
-        "share": 0.3
+        "share": 0.32075471698113206
       },
       {
         "file": "flask/helpers.py",
         "fix_commits": 33,
-        "share": 0.19411764705882353
+        "share": 0.20754716981132076
       },
       {
         "file": "flask/blueprints.py",
         "fix_commits": 19,
-        "share": 0.11176470588235295
+        "share": 0.11949685534591195
       },
       {
         "file": "flask/cli.py",
         "fix_commits": 15,
-        "share": 0.08823529411764706
+        "share": 0.09433962264150944
       },
       {
         "file": "flask/ctx.py",
         "fix_commits": 11,
-        "share": 0.06470588235294118
+        "share": 0.06918238993710692
       }
     ],
     "requests": [

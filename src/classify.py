@@ -32,10 +32,23 @@ def is_noise_subject(subject: str) -> bool:
     return bool(NOISE_PATTERN.search(subject))
 
 
+TEST_DIR_NAMES = {"tests", "test", "testsuite"}
+
+
+def is_test_path(path: str) -> bool:
+    """测试文件（tests/、testsuite/ 目录或 test_*.py）不算产品源码。"""
+    parts = path.split("/")
+    if any(part in TEST_DIR_NAMES for part in parts[:-1]):
+        return True
+    return parts[-1].startswith("test_")
+
+
 def code_files_of(files: list[str] | tuple[str, ...], code_roots: tuple[str, ...]) -> tuple[str, ...]:
-    """挑出位于源码根目录下的 Python 源文件。"""
+    """挑出位于源码根目录下、且不属于测试目录的 Python 源文件。"""
     result = []
     for path in files:
+        if is_test_path(path):
+            continue
         if path.endswith(".py") and any(path.startswith(root) for root in code_roots):
             result.append(path)
     return tuple(result)

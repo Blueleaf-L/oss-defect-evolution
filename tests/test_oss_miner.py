@@ -99,6 +99,15 @@ class TestClassify(unittest.TestCase):
         files = ["pkg/app.py", "tests/test_app.py", "README.md", "pkg/data.json"]
         self.assertEqual(code_files_of(files, ("pkg/",)), ("pkg/app.py",))
 
+    def test_test_paths_excluded(self):
+        files = [
+            "pkg/app.py",
+            "pkg/testsuite/basic.py",
+            "pkg/tests/helpers.py",
+            "pkg/test_app.py",
+        ]
+        self.assertEqual(code_files_of(files, ("pkg/",)), ("pkg/app.py",))
+
     def test_classify_requires_all_three(self):
         self.assertTrue(classify_commit("Fix crash", ["pkg/app.py"], ("pkg/",)))
         self.assertFalse(classify_commit("Fix crash", ["docs/guide.rst"], ("pkg/",)))
