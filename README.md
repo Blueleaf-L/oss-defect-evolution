@@ -85,6 +85,6 @@ pyenv/Scripts/python -m coverage report -m
 |---|---|
 | `git log` / 分支合并 / `cat-file` 等 Git 底层 | `subprocess.run` 调 `git log --numstat`、`git rev-list --parents`、`git diff -U0`、`git blame --line-porcelain`、`git for-each-ref` |
 | `icontract` 契约 | `git_reader.run_git`、`read_commits`、`read_tags`、`blame_analysis.blame_origins` 等函数用 `@require/@ensure` 写明前置/后置条件 |
-| `unittest` + 自写 `testloader` 的思路 | `tests/` 用 `unittest` 组织 19 个用例；仿 `populate.sh` 造一个提交时间已知的玩具仓库作为测试夹具 |
+| `unittest` + 自写 `testloader` 的思路 | `tests/` 用 `unittest` 组织 20 个用例；仿 `populate.sh` 造一个提交时间已知的玩具仓库作为测试夹具 |
 | `coverage` | 实测覆盖率并留存报告 `data/coverage_report.txt` |
 | `matplotlib` / `jupyter` / 可视化 | 5 张论文插图；数据以 CSV/JSON 落盘可复查（可视化在 notebook/报告阶段使用） |
