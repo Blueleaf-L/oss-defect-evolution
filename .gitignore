@@ -1,0 +1,14 @@
+# 虚拟环境与第三方仓库不进版本库
+pyenv/
+repos/
+__pycache__/
+*.pyc
+
+# 覆盖率产物
+.coverage
+data/htmlcov/
+
+# 运行中间产物（可由流水线重建）
+data/pipeline_log.txt
+data/analyze_log.txt
+data/commits.db
