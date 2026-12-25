@@ -1,0 +1,12 @@
+{
+  "flask": {
+    "fix_commits_scanned": 159,
+    "blame_calls": 289,
+    "failed_blames": 0
+  },
+  "requests": {
+    "fix_commits_scanned": 291,
+    "blame_calls": 657,
+    "failed_blames": 0
+  }
+}

@@ -1,0 +1,14 @@
+Name                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------
+src\__init__.py             0      0   100%
+src\blame_analysis.py      85      8    91%   31, 88, 97, 101-103, 106, 109
+src\classify.py            28      0   100%
+src\config.py               9      0   100%
+src\git_reader.py          53      5    91%   30, 58, 97, 100-101
+src\metrics.py             84      2    98%   100, 141
+src\model.py               12      0   100%
+src\pipeline.py           104    104     0%   9-200
+src\plotting.py           112      1    99%   112
+src\storage.py             18      0   100%
+-----------------------------------------------------
+TOTAL                     505    120    76%

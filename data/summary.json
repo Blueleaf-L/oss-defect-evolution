@@ -1,0 +1,190 @@
+{
+  "repos": {
+    "flask": {
+      "total_non_merge_commits": 3832,
+      "fix_commits": 159,
+      "first_date": "2010-04-06",
+      "last_date": "2026-10-30"
+    },
+    "requests": {
+      "total_non_merge_commits": 4885,
+      "fix_commits": 291,
+      "first_date": "2011-02-13",
+      "last_date": "2026-12-03"
+    }
+  },
+  "release_window_30d": {
+    "flask": {
+      "windows": 69,
+      "mean_multiple": 2.129194823319278,
+      "median_multiple": 1.2450376509239847,
+      "days": 30,
+      "total_fix_in_windows": 118,
+      "windows_with_zero": 25
+    },
+    "requests": {
+      "windows": 162,
+      "mean_multiple": 2.7964628243778584,
+      "median_multiple": 2.24270780964957,
+      "days": 30,
+      "total_fix_in_windows": 707,
+      "windows_with_zero": 29
+    }
+  },
+  "author_concentration": {
+    "flask": {
+      "fix_commits": 159,
+      "authors": 72,
+      "top1_share": 0.33962264150943394,
+      "top5_share": 0.5220125786163522,
+      "bus_factor": 4,
+      "top_authors": [
+        {
+          "author": "Armin Ronacher",
+          "fix_commits": 54
+        },
+        {
+          "author": "David Lord",
+          "fix_commits": 11
+        },
+        {
+          "author": "pgjones",
+          "fix_commits": 9
+        },
+        {
+          "author": "Markus Unterwaditzer",
+          "fix_commits": 7
+        },
+        {
+          "author": "lkk7",
+          "fix_commits": 2
+        },
+        {
+          "author": "Grey Li",
+          "fix_commits": 2
+        },
+        {
+          "author": "Daniel Pope",
+          "fix_commits": 2
+        },
+        {
+          "author": "ThiefMaster",
+          "fix_commits": 2
+        }
+      ]
+    },
+    "requests": {
+      "fix_commits": 291,
+      "authors": 137,
+      "top1_share": 0.2542955326460481,
+      "top5_share": 0.41924398625429554,
+      "bus_factor": 11,
+      "top_authors": [
+        {
+          "author": "Kenneth Reitz",
+          "fix_commits": 74
+        },
+        {
+          "author": "Ian Cordasco",
+          "fix_commits": 25
+        },
+        {
+          "author": "Nate Prewitt",
+          "fix_commits": 11
+        },
+        {
+          "author": "Chase Sterling",
+          "fix_commits": 6
+        },
+        {
+          "author": "daftshady",
+          "fix_commits": 6
+        },
+        {
+          "author": "Jérémy Bethmont",
+          "fix_commits": 6
+        },
+        {
+          "author": "Cory Benfield",
+          "fix_commits": 5
+        },
+        {
+          "author": "Ori Livneh",
+          "fix_commits": 5
+        }
+      ]
+    }
+  },
+  "latent": {
+    "flask": {
+      "fix_commits": 144,
+      "line_samples": 615,
+      "median_days": 170.59449999999998,
+      "q1": 12.76,
+      "q3": 618.392
+    },
+    "requests": {
+      "fix_commits": 258,
+      "line_samples": 1701,
+      "median_days": 37.7125,
+      "q1": 0.923,
+      "q3": 241.568
+    }
+  },
+  "hotspots_top5": {
+    "flask": [
+      {
+        "file": "flask/app.py",
+        "fix_commits": 51,
+        "share": 0.32075471698113206
+      },
+      {
+        "file": "flask/helpers.py",
+        "fix_commits": 33,
+        "share": 0.20754716981132076
+      },
+      {
+        "file": "flask/blueprints.py",
+        "fix_commits": 19,
+        "share": 0.11949685534591195
+      },
+      {
+        "file": "flask/cli.py",
+        "fix_commits": 15,
+        "share": 0.09433962264150944
+      },
+      {
+        "file": "flask/ctx.py",
+        "fix_commits": 11,
+        "share": 0.06918238993710692
+      }
+    ],
+    "requests": [
+      {
+        "file": "requests/models.py",
+        "fix_commits": 113,
+        "share": 0.38831615120274915
+      },
+      {
+        "file": "requests/sessions.py",
+        "fix_commits": 53,
+        "share": 0.18213058419243985
+      },
+      {
+        "file": "requests/utils.py",
+        "fix_commits": 39,
+        "share": 0.13402061855670103
+      },
+      {
+        "file": "requests/auth.py",
+        "fix_commits": 24,
+        "share": 0.08247422680412371
+      },
+      {
+        "file": "requests/adapters.py",
+        "fix_commits": 18,
+        "share": 0.061855670103092786
+      }
+    ]
+  }
+}
